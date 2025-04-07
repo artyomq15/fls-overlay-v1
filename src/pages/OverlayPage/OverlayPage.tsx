@@ -1,0 +1,17 @@
+import { useProfile } from "@/features/faceit";
+import { getRouteApi } from "@tanstack/react-router";
+import { EventsContainer } from "./components";
+
+const routeApi = getRouteApi("/overlay");
+
+export function OverlayPage() {
+  const { nickname } = routeApi.useSearch();
+
+  const profileQuery = useProfile(nickname);
+
+  if (!profileQuery.data) {
+    return null;
+  }
+
+  return <EventsContainer id={profileQuery.data.id} />;
+}
