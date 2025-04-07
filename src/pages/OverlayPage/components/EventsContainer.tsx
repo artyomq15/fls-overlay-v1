@@ -30,21 +30,19 @@ export function EventsContainer({ id }: { id: string }) {
   }, [queryClient]);
 
   useEffect(() => {
-    if (overlayBaseRef.current) {
-      setPresenter(
-        lastEventQuery.isFetching ? (
-          <MatchReadyOverlayPresenter
-            id="1-8d5e6565-417c-4a3f-8981-2afffc42efb2"
-            overlayBaseRef={overlayBaseRef}
-          />
-        ) : (
-          <MatchFinishedOverlayPresenter
-            id="1-8d5e6565-417c-4a3f-8981-2afffc42efb2"
-            overlayBaseRef={overlayBaseRef}
-          />
-        )
-      );
-    }
+    setPresenter(
+      lastEventQuery.isFetching ? (
+        <MatchReadyOverlayPresenter
+          id="1-8d5e6565-417c-4a3f-8981-2afffc42efb2"
+          overlayBaseRef={overlayBaseRef}
+        />
+      ) : (
+        <MatchFinishedOverlayPresenter
+          id="1-8d5e6565-417c-4a3f-8981-2afffc42efb2"
+          overlayBaseRef={overlayBaseRef}
+        />
+      )
+    );
   }, [lastEventQuery.isFetching]);
 
   return (
