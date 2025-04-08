@@ -2,6 +2,7 @@ import { ReactNode, RefObject, useImperativeHandle, useState } from "react";
 import clsx from "clsx";
 
 import styles from "./OverlayBase.module.scss";
+import { AnimatePresence, motion } from "motion/react";
 
 export type OverlayBaseRef = {
   show: (content: ReactNode) => void;
@@ -28,9 +29,17 @@ export function OverlayBase({
 
   return (
     <div className={clsx(styles.container, visible && styles.containerVisible)}>
-      <div className={clsx(styles.content, visible && styles.contentVisible)}>
-        {content}
-      </div>
+      <div
+        className={clsx(styles.backdrop, visible && styles.backdropVisible)}
+      ></div>
+
+      <AnimatePresence>
+        {visible && (
+          <motion.div className={clsx(styles.content)} exit={{ opacity: 0 }}>
+            {content}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
