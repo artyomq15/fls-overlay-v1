@@ -23,10 +23,13 @@ export type FaceitProfile = {
   // other props
 };
 
-export type FaceitEventType = "";
+export type FaceitEventType = "match_status_ready" | "match_status_finished";
 
 export type FaceitEvent = {
   event: FaceitEventType;
+  payload: {
+    id: string;
+  };
 };
 
 export type FaceitVoting = {
@@ -37,6 +40,11 @@ export type FaceitVoting = {
     name: string;
   }>;
   pick: string;
+};
+
+export type FaceitTeamParty = {
+  partyId: string;
+  users: Array<string>;
 };
 
 export type FaceitTeamMember = {
@@ -55,10 +63,7 @@ export type FaceitMatch = {
     location: FaceitVoting;
     map: FaceitVoting;
   };
-  parties: Array<{
-    partyId: string;
-    users: Array<string>;
-  }>;
+  parties: Array<FaceitTeamParty>;
   teams: {
     faction1: {
       roster: Array<FaceitTeamMember>;
@@ -67,6 +72,11 @@ export type FaceitMatch = {
       roster: Array<FaceitTeamMember>;
     };
   };
+};
+
+export type FaceitPlayerSummary = {
+  id: string;
+  country: string;
 };
 
 export type FaceitMatchStats = {

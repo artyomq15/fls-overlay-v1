@@ -28,16 +28,14 @@ export function OverlayBase({
   }));
 
   return (
-    <div className={clsx(styles.container, visible && styles.containerVisible)}>
+    <div className={clsx(styles.container)}>
       <div
         className={clsx(styles.backdrop, visible && styles.backdropVisible)}
       ></div>
 
       <AnimatePresence>
         {visible && (
-          <motion.div className={clsx(styles.content)} exit={{ opacity: 0 }}>
-            {content}
-          </motion.div>
+          <motion.div className={clsx(styles.content)}>{content}</motion.div>
         )}
       </AnimatePresence>
     </div>

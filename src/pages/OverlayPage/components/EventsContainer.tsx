@@ -1,49 +1,65 @@
 import { useLastEvent } from "@/features/faceit";
-// import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { OverlayBase, OverlayBaseRef } from "./OvelayBase";
 import {
   MatchFinishedOverlayPresenter,
   MatchReadyOverlayPresenter,
 } from "./presenters";
+import { FaceitEvent } from "@/types";
 
-// const EVENT_POLL_INTERVAL = 10000;
+const EVENT_POLL_INTERVAL = 10000;
 
-export function EventsContainer({ id }: { id: string }) {
+export function EventsContainer({ userId }: { userId: string }) {
   const overlayBaseRef = useRef<OverlayBaseRef>(null);
 
-  // const queryClient = useQueryClient();
-  const lastEventQuery = useLastEvent(id);
+  const queryClient = useQueryClient();
+  const lastEventQuery = useLastEvent(userId);
 
   const [presenter, setPresenter] = useState<ReactNode>(null);
 
-  // useEffect(() => {
-  //   const timeout = setInterval(() => {
-  //     queryClient.invalidateQueries({
-  //       queryKey: ["faceit/events"],
-  //     });
-  //   }, EVENT_POLL_INTERVAL);
+  useEffect(() => {
+    const timeout = setInterval(() => {
+      queryClient.invalidateQueries({
+        queryKey: ["faceit/events"],
+      });
+    }, EVENT_POLL_INTERVAL);
 
-  //   return () => {
-  //     clearInterval(timeout);
-  //   };
-  // }, [queryClient]);
+    return () => {
+      clearInterval(timeout);
+    };
+  }, [queryClient]);
 
   useEffect(() => {
-    setPresenter(
-      lastEventQuery.isFetching ? (
-        <MatchFinishedOverlayPresenter
-          id="1-8d5e6565-417c-4a3f-8981-2afffc42efb2"
-          overlayBaseRef={overlayBaseRef}
-        />
-      ) : (
-        <MatchReadyOverlayPresenter
-          matchId="1-8d5e6565-417c-4a3f-8981-2afffc42efb2"
-          overlayBaseRef={overlayBaseRef}
-        />
-      )
-    );
-  }, [lastEventQuery.isFetching]);
+    const getPresenter = (data: FaceitEvent | undefined) => {
+      if (!data) {
+        return null;
+      }
+
+      switch (data.event) {
+        case "match_status_ready":
+          return (
+            <MatchReadyOverlayPresenter
+              userId={userId}
+              matchId={data.payload.id}
+              overlayBaseRef={overlayBaseRef}
+            />
+          );
+        case "match_status_finished":
+          return (
+            <MatchFinishedOverlayPresenter
+              userId={userId}
+              matchId={data.payload.id}
+              overlayBaseRef={overlayBaseRef}
+            />
+          );
+        default:
+          return null;
+      }
+    };
+
+    setPresenter(getPresenter(lastEventQuery.data));
+  }, [lastEventQuery.data]);
 
   return (
     <>

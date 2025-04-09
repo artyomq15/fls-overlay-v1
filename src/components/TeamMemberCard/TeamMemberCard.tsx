@@ -1,4 +1,4 @@
-import { FaceitTeamMember } from "@/types";
+import { FaceitPlayerSummary, FaceitTeamMember } from "@/types";
 import styles from "./TeamMemberCard.module.scss";
 import { useState } from "react";
 import { motion } from "motion/react";
@@ -8,20 +8,23 @@ import { EloIcon } from "@/assets/icons";
 
 export function TeamMemberCard({
   member,
+  playerSummary,
+  partyColor,
+  active,
   position,
   index,
 }: {
   member: FaceitTeamMember;
+  playerSummary?: FaceitPlayerSummary;
+  partyColor: string;
+  active: boolean;
   position: "left" | "right";
   index: number;
 }) {
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(member.avatar);
-  // avatar may be failed to load
 
   const handleAvatarError = () => {
-    setAvatarUrl(
-      "https://distribution.faceit-cdn.net/images/5f7073a9-398e-41ee-bb42-54693cf108f7.jpeg"
-    );
+    setAvatarUrl("/avatar_fallback.jpg");
   };
 
   const reversed = position === "right";
@@ -29,6 +32,12 @@ export function TeamMemberCard({
   return (
     <motion.div
       className={clsx(styles.container, reversed && styles.containerReversed)}
+      style={{
+        border: `3px solid transparent`,
+        background: `
+          linear-gradient(var(--widget-background), var(--widget-background) 0) padding-box,
+          linear-gradient(to ${reversed ? "left" : "right"}, ${partyColor}, 0.05%, rgb(80, 80, 80)) border-box`,
+      }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -42,12 +51,20 @@ export function TeamMemberCard({
       <div
         className={clsx(styles.personal, reversed && styles.personalReversed)}
       >
-        <img
-          src={avatarUrl}
-          className={styles.avatar}
-          onError={handleAvatarError}
-        ></img>
-        <div className={styles.nickname}>{member.nickname}</div>
+        <div className={styles.avatarContainer}>
+          <img
+            src={avatarUrl}
+            className={styles.avatar}
+            onError={handleAvatarError}
+          />
+          <img
+            src={`https://flagcdn.com/h24/${playerSummary?.country || ""}.png`}
+            className={styles.country}
+          />
+        </div>
+        <div className={clsx(styles.nickname, active && styles.nicknameActive)}>
+          {member.nickname}
+        </div>
       </div>
       <div className={clsx(styles.skill, reversed && styles.skillReversed)}>
         <EloIcon className={styles.eloIcon} />

@@ -11,8 +11,7 @@
 
   color-scheme: light;
   color: var(--widget-text);
-  background-color: var(--widget-background);
-  /* background-color: transparent; */
+  background-color: transparent;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;

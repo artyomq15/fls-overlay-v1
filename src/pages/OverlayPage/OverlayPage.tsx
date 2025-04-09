@@ -13,5 +13,5 @@ export function OverlayPage() {
     return null;
   }
 
-  return <EventsContainer id={profileQuery.data.id} />;
+  return <EventsContainer userId={profileQuery.data.id} />;
 }

@@ -14,7 +14,7 @@
   background-color: var(--widget-background);
 
   border-radius: 8px;
-  border: 2px solid rgb(80, 80, 80);
+  border: 3px solid rgb(80, 80, 80);
 
   transform: rotate3d(5, 20, -1, 15deg);
   box-shadow: -10px 5px 10px 0px var(--widget-background-transparent);
@@ -37,7 +37,7 @@
     flex-grow: 0;
     flex-shrink: 1;
 
-    gap: 8px;
+    gap: 12px;
 
     &Reversed {
       flex-direction: row-reverse;
@@ -47,12 +47,38 @@
       height: 54px;
       width: 54px;
       border-radius: 100%;
+
+      object-fit: cover;
+
+      &Container {
+        height: 54px;
+        width: 54px;
+
+        position: relative;
+
+        .country {
+          position: absolute;
+
+          height: 16px;
+          width: 24px;
+
+          right: 1px;
+          bottom: 1px;
+
+          border-radius: 2px;
+        }
+      }
     }
 
     .nickname {
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
+
+      &Active {
+        font-weight: bold;
+        color: rgb(255, 85, 0);
+      }
     }
   }
 

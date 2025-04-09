@@ -5,14 +5,16 @@ import { MatchFinishedOverlay } from "../overlays";
 import { useMatchStats } from "@/features/faceit/useMatchStats";
 
 export function MatchFinishedOverlayPresenter({
-  id,
+  userId,
+  matchId,
   overlayBaseRef,
 }: {
-  id: string;
+  userId: string;
+  matchId: string;
   overlayBaseRef: RefObject<OverlayBaseRef | null>;
 }) {
-  const matchQuery = useMatch(id);
-  const matchStatsQuery = useMatchStats(id);
+  const matchQuery = useMatch(matchId);
+  const matchStatsQuery = useMatchStats(matchId);
 
   useEffect(() => {
     console.log("MatchFinishedOverlayPresenter CREATE");
@@ -22,7 +24,11 @@ export function MatchFinishedOverlayPresenter({
     };
   }, []);
 
+  console.log(userId);
+
   useEffect(() => {
+    let timeout: NodeJS.Timeout;
+
     if (
       matchQuery.data &&
       !matchQuery.isFetching &&
@@ -35,9 +41,20 @@ export function MatchFinishedOverlayPresenter({
           matchStats={matchStatsQuery.data}
         />
       );
+
+      timeout = setTimeout(() => {
+        overlayBaseRef.current?.hide();
+      }, 15000);
     } else {
       overlayBaseRef.current?.hide();
     }
+
+    return () => {
+      if (timeout) {
+        overlayBaseRef.current?.hide();
+        clearTimeout(timeout);
+      }
+    };
   }, [
     overlayBaseRef,
     matchQuery.data,
