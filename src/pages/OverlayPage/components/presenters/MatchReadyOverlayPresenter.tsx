@@ -4,13 +4,13 @@ import { useMatch } from "@/features/faceit";
 import { MatchReadyOverlay } from "../overlays";
 
 export function MatchReadyOverlayPresenter({
-  id,
+  matchId,
   overlayBaseRef,
 }: {
-  id: string;
+  matchId: string;
   overlayBaseRef: RefObject<OverlayBaseRef | null>;
 }) {
-  const matchQuery = useMatch(id);
+  const matchQuery = useMatch(matchId);
 
   useEffect(() => {
     console.log("MatchReadyOverlayPresenter CREATE");

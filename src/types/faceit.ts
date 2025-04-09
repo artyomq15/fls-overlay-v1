@@ -29,8 +29,44 @@ export type FaceitEvent = {
   event: FaceitEventType;
 };
 
+export type FaceitVoting = {
+  entities: Array<{
+    guid: string;
+    image_lg: string;
+    image_sm: string;
+    name: string;
+  }>;
+  pick: string;
+};
+
+export type FaceitTeamMember = {
+  id: string;
+  nickname: string;
+  avatar: string;
+  elo: number;
+  gameSkillLevel: number;
+  partyId: string;
+  regionalRank?: number;
+};
+
 export type FaceitMatch = {
-  prop: "value";
+  id: string;
+  voting: {
+    location: FaceitVoting;
+    map: FaceitVoting;
+  };
+  parties: Array<{
+    partyId: string;
+    users: Array<string>;
+  }>;
+  teams: {
+    faction1: {
+      roster: Array<FaceitTeamMember>;
+    };
+    faction2: {
+      roster: Array<FaceitTeamMember>;
+    };
+  };
 };
 
 export type FaceitMatchStats = {

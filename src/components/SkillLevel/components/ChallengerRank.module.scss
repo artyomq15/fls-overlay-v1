@@ -1,0 +1,26 @@
+.container {
+  padding: 2px;
+
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+
+  border-radius: 9999px;
+  color: #000000;
+  font-weight: bold;
+
+  font-size: 18px;
+
+  .rank {
+    padding-left: 6px;
+
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .icon {
+    height: 30px;
+    width: 30px;
+  }
+}

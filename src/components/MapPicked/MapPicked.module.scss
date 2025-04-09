@@ -1,0 +1,211 @@
+:root {
+  --x-step: 2/6;
+  --y-step: 1.5/6;
+  --deg: 15deg;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 26px;
+
+  perspective: 3000px;
+
+  .card {
+    padding: 12px;
+
+    background-color: var(--widget-background);
+
+    border-radius: 8px;
+    border: 2px solid rgb(80, 80, 80);
+
+    box-shadow: 2px 5px 10px 0 var(--widget-background-transparent);
+  }
+
+  .map {
+    &Name {
+      font-size: 24px;
+    }
+
+    &Image {
+      height: 380px;
+      width: 650px;
+
+      background-color: var(--widget-background);
+
+      border-radius: 8px;
+      border: 2px solid rgb(80, 80, 80);
+
+      overflow: hidden;
+
+      object-fit: cover;
+
+      animation: card forwards 30s infinite;
+      animation-timing-function: linear;
+
+      box-shadow: 0 0 10px 0 var(--widget-background-transparent);
+    }
+  }
+
+  .location {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 20px;
+
+    &Image {
+      height: 18px;
+      width: 24px;
+
+      margin-top: 4px;
+
+      border-radius: 2px;
+    }
+  }
+}
+
+@keyframes card {
+  0% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 6),
+      calc(-1 * var(--y-step) * 0),
+      0,
+      var(--deg)
+    );
+  }
+  6.5% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 5),
+      calc(-1 * var(--y-step) * 2),
+      0,
+      var(--deg)
+    );
+  }
+  13% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 4),
+      calc(-1 * var(--y-step) * 4),
+      0,
+      var(--deg)
+    );
+  }
+  19.5% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 2),
+      calc(-1 * var(--y-step) * 5),
+      0,
+      var(--deg)
+    );
+  }
+  26% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 0),
+      calc(-1 * var(--y-step) * 6),
+      0,
+      var(--deg)
+    );
+  }
+  32.5% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 2),
+      calc(-1 * var(--y-step) * 5),
+      0,
+      var(--deg)
+    );
+  }
+  39% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 4),
+      calc(-1 * var(--y-step) * 4),
+      0,
+      var(--deg)
+    );
+  }
+  45.5% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 5),
+      calc(-1 * var(--y-step) * 2),
+      0,
+      var(--deg)
+    );
+  }
+  52% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 6),
+      calc(-1 * var(--y-step) * 0),
+      0,
+      var(--deg)
+    );
+  }
+  58.5% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 5),
+      calc(1 * var(--y-step) * 2),
+      0,
+      var(--deg)
+    );
+  }
+  65% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 4),
+      calc(1 * var(--y-step) * 4),
+      0,
+      var(--deg)
+    );
+  }
+  71.5% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 2),
+      calc(1 * var(--y-step) * 5),
+      0,
+      var(--deg)
+    );
+  }
+  78% {
+    transform: rotate3d(
+      calc(1 * var(--x-step) * 0),
+      calc(1 * var(--y-step) * 6),
+      0,
+      var(--deg)
+    );
+  }
+  84.5% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 2),
+      calc(1 * var(--y-step) * 5),
+      0,
+      var(--deg)
+    );
+  }
+  91% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 4),
+      calc(1 * var(--y-step) * 4),
+      0,
+      var(--deg)
+    );
+  }
+  97.5% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 5),
+      calc(1 * var(--y-step) * 2),
+      0,
+      var(--deg)
+    );
+  }
+  100% {
+    transform: rotate3d(
+      calc(-1 * var(--x-step) * 6),
+      calc(1 * var(--y-step) * 0),
+      0,
+      var(--deg)
+    );
+  }
+}
