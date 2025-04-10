@@ -7,7 +7,7 @@ import {
   FaceitTeamParty,
 } from "@/types";
 
-import styles from "./MatchReadyOverlay.module.scss";
+import styles from "./MatchFinishedOverlay.module.scss";
 import { MapPicked, TeamMemberStatsGroup } from "@/components";
 
 const containerAnimationStates: Variants = {

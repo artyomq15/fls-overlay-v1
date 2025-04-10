@@ -1,0 +1,126 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 46px;
+
+  .personal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    .avatar {
+      height: 140px;
+      width: 140px;
+      border-radius: 100%;
+
+      box-shadow: 2px 5px 10px 0 var(--widget-background-transparent);
+    }
+
+    .other {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+
+      gap: 8px;
+
+      .nickname {
+        font-size: 34px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .result {
+    font-size: 152px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    &Win {
+      color: rgb(50, 211, 90);
+    }
+
+    &Loss {
+      color: rgb(255, 0, 43);
+    }
+  }
+
+  .elo {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+
+    margin-bottom: 42px;
+
+    .main {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+
+      .icon {
+        height: 80px;
+        width: 80px;
+
+        margin-right: 32px;
+      }
+
+      .current {
+        font-size: 118px;
+        font-weight: 700;
+
+        margin-right: 8px;
+      }
+    }
+
+    .diff {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -2px;
+
+      margin-top: 18px;
+
+      &Plus {
+        color: rgb(50, 211, 90);
+      }
+
+      &Minus {
+        color: rgb(255, 0, 43);
+      }
+    }
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 120px;
+
+    .prop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+
+      .value {
+        font-size: 64px;
+        font-weight: 900;
+
+        line-height: 1.1;
+      }
+
+      .label {
+        font-size: 24px;
+      }
+    }
+  }
+}

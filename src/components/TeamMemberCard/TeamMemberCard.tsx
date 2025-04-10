@@ -36,9 +36,19 @@ export function TeamMemberCard({
       className={clsx(styles.container, reversed && styles.containerReversed)}
       style={{
         border: `3px solid transparent`,
+        borderLeftWidth: reversed
+          ? undefined
+          : partyColor === "rgb(80, 80, 80)"
+            ? undefined
+            : "5px",
+        borderRightWidth: reversed
+          ? partyColor === "rgb(80, 80, 80)"
+            ? undefined
+            : "5px"
+          : undefined,
         background: `
           linear-gradient(var(--widget-background), var(--widget-background) 0) padding-box,
-          linear-gradient(to ${reversed ? "left" : "right"}, ${partyColor}, 0.05%, rgb(80, 80, 80)) border-box`,
+          linear-gradient(to ${reversed ? "left" : "right"}, ${partyColor}, 30%, rgb(80, 80, 80)) border-box`,
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

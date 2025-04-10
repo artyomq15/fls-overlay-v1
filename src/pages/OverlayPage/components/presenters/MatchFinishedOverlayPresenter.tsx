@@ -33,6 +33,8 @@ export function MatchFinishedOverlayPresenter({
   console.log(userId);
 
   useEffect(() => {
+    const currentRef = overlayBaseRef.current;
+
     let timeout: NodeJS.Timeout;
 
     if (
@@ -42,7 +44,7 @@ export function MatchFinishedOverlayPresenter({
       !matchStatsQuery.isFetching &&
       !playersSummaryQuery.isFetching
     ) {
-      overlayBaseRef.current?.show(
+      currentRef?.show(
         <MatchFinishedOverlay
           userId={userId}
           match={matchQuery.data}
@@ -52,15 +54,15 @@ export function MatchFinishedOverlayPresenter({
       );
 
       timeout = setTimeout(() => {
-        overlayBaseRef.current?.hide();
+        currentRef?.hide();
       }, 15000);
     } else {
-      overlayBaseRef.current?.hide();
+      currentRef?.hide();
     }
 
     return () => {
       if (timeout) {
-        overlayBaseRef.current?.hide();
+        currentRef?.hide();
         clearTimeout(timeout);
       }
     };

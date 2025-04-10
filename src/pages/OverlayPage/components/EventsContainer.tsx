@@ -3,14 +3,20 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { OverlayBase, OverlayBaseRef } from "./OvelayBase";
 import {
-  MatchFinishedOverlayPresenter,
+  MatchFinishedSoloOverlayPresenter,
   MatchReadyOverlayPresenter,
 } from "./presenters";
 import { FaceitEvent } from "@/types";
 
 const EVENT_POLL_INTERVAL = 10000;
 
-export function EventsContainer({ userId }: { userId: string }) {
+export function EventsContainer({
+  nickname,
+  userId,
+}: {
+  nickname: string;
+  userId: string;
+}) {
   const overlayBaseRef = useRef<OverlayBaseRef>(null);
 
   const queryClient = useQueryClient();
@@ -47,7 +53,8 @@ export function EventsContainer({ userId }: { userId: string }) {
           );
         case "match_status_finished":
           return (
-            <MatchFinishedOverlayPresenter
+            <MatchFinishedSoloOverlayPresenter
+              nickname={nickname}
               userId={userId}
               matchId={data.payload.id}
               overlayBaseRef={overlayBaseRef}
@@ -59,7 +66,7 @@ export function EventsContainer({ userId }: { userId: string }) {
     };
 
     setPresenter(getPresenter(lastEventQuery.data));
-  }, [lastEventQuery.data]);
+  }, [nickname, userId, lastEventQuery.data]);
 
   return (
     <>

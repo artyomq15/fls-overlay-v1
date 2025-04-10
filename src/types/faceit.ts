@@ -1,6 +1,7 @@
 export type FaceitProfile = {
   id: string;
   nickname: string;
+  avatar: string;
   country: string; // "nl"...
   games: {
     cs2: {
@@ -66,9 +67,11 @@ export type FaceitMatch = {
   parties: Array<FaceitTeamParty>;
   teams: {
     faction1: {
+      id: string;
       roster: Array<FaceitTeamMember>;
     };
     faction2: {
+      id: string;
       roster: Array<FaceitTeamMember>;
     };
   };
@@ -80,5 +83,20 @@ export type FaceitPlayerSummary = {
 };
 
 export type FaceitMatchStats = {
-  prop: "value";
+  matchId: string;
+  i2: string; // winner team id
+  teams: Array<{
+    players: Array<{
+      playerId: string;
+      i6: string; //kills
+      i8: string; //deaths
+      i7: string; //assists
+      c2: string; //kd
+      c3: string; //kr
+      c4: string; //hsPercent
+      c10: string; //adr
+    }>;
+    teamId: string;
+    c5: string; // rounds won
+  }>;
 };

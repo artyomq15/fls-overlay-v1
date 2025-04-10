@@ -2,14 +2,9 @@
   width: 450px;
 
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 12px;
-  gap: 8px;
-
-  font-size: 24px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
 
   background-color: var(--widget-background);
 
@@ -20,83 +15,106 @@
   box-shadow: -10px 5px 10px 0px var(--widget-background-transparent);
 
   &Reversed {
-    flex-direction: row-reverse;
-
     transform: rotate3d(5, -20, 1, 15deg);
     box-shadow: 10px 5px 10px 0px var(--widget-background-transparent);
   }
 
-  .personal {
+  .content {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
 
-    min-width: 0;
+    margin: 12px;
+    gap: 8px;
 
-    flex-grow: 0;
-    flex-shrink: 1;
-
-    gap: 12px;
+    font-size: 24px;
 
     &Reversed {
       flex-direction: row-reverse;
     }
 
-    .avatar {
-      height: 54px;
-      width: 54px;
-      border-radius: 100%;
+    .personal {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
 
-      object-fit: cover;
+      min-width: 0;
 
-      &Container {
+      flex-grow: 0;
+      flex-shrink: 1;
+
+      gap: 12px;
+
+      &Reversed {
+        flex-direction: row-reverse;
+      }
+
+      .avatar {
         height: 54px;
         width: 54px;
+        border-radius: 100%;
 
-        position: relative;
+        object-fit: cover;
 
-        .country {
-          position: absolute;
+        &Container {
+          height: 54px;
+          width: 54px;
 
-          height: 16px;
-          width: 24px;
+          position: relative;
 
-          right: 1px;
-          bottom: 1px;
+          .country {
+            position: absolute;
 
-          border-radius: 2px;
+            height: 16px;
+            width: 24px;
+
+            right: 1px;
+            bottom: 1px;
+
+            border-radius: 2px;
+          }
+        }
+      }
+
+      .nickname {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+
+        &Active {
+          font-weight: bold;
+          color: rgb(255, 85, 0);
         }
       }
     }
 
-    .nickname {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+    .skill {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
 
-      &Active {
-        font-weight: bold;
-        color: rgb(255, 85, 0);
+      gap: 8px;
+
+      &Reversed {
+        flex-direction: row-reverse;
+      }
+
+      .eloIcon {
+        height: 20px;
+        width: 20px;
       }
     }
   }
 
-  .skill {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
+  .separator {
+    height: 3px;
+    width: 30%;
 
-    gap: 8px;
+    background-color: red;
 
-    &Reversed {
-      flex-direction: row-reverse;
-    }
-
-    .eloIcon {
-      height: 20px;
-      width: 20px;
-    }
+    margin-bottom: 50px;
   }
 }
