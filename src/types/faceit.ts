@@ -77,26 +77,37 @@ export type FaceitMatch = {
   };
 };
 
+export type FaceitPlayerSummaryGame = {
+  game: "cs2";
+  elo: number;
+  skill_level: number;
+};
+
 export type FaceitPlayerSummary = {
   id: string;
   country: string;
+  games: Array<FaceitPlayerSummaryGame>;
+};
+
+export type FaceitPlayerStats = {
+  playerId: string;
+  i6: string; //kills
+  i8: string; //deaths
+  i7: string; //assists
+  c2: string; //kd
+  c3: string; //kr
+  c4: string; //hsPercent
+  c10: string; //adr
+};
+
+export type FaceitTeamStats = {
+  players: Array<FaceitPlayerStats>;
+  teamId: string;
+  c5: string; // rounds won
 };
 
 export type FaceitMatchStats = {
   matchId: string;
   i2: string; // winner team id
-  teams: Array<{
-    players: Array<{
-      playerId: string;
-      i6: string; //kills
-      i8: string; //deaths
-      i7: string; //assists
-      c2: string; //kd
-      c3: string; //kr
-      c4: string; //hsPercent
-      c10: string; //adr
-    }>;
-    teamId: string;
-    c5: string; // rounds won
-  }>;
+  teams: Array<FaceitTeamStats>;
 };

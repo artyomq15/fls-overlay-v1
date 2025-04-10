@@ -45,7 +45,7 @@ const buildPartyBorders = (parties: FaceitTeamParty[]) => {
 export function MatchFinishedOverlay({
   userId,
   match,
-  // matchStats,
+  matchStats,
   playersSummary,
 }: {
   userId: string;
@@ -82,7 +82,12 @@ export function MatchFinishedOverlay({
     >
       <TeamMemberStatsGroup
         userId={userId}
+        teamId={match.teams.faction1.id}
         members={match.teams.faction1.roster}
+        win={match.teams.faction1.id === matchStats.i2}
+        teamStats={matchStats.teams.find(
+          (t) => t.teamId === match.teams.faction1.id
+        )}
         playersSummary={playersSummary}
         partyBorders={partyBorders}
         position="left"
@@ -97,7 +102,12 @@ export function MatchFinishedOverlay({
 
       <TeamMemberStatsGroup
         userId={userId}
+        teamId={match.teams.faction2.id}
         members={match.teams.faction2.roster}
+        win={match.teams.faction2.id === matchStats.i2}
+        teamStats={matchStats.teams.find(
+          (t) => t.teamId === match.teams.faction2.id
+        )}
         playersSummary={playersSummary}
         partyBorders={partyBorders}
         position="right"

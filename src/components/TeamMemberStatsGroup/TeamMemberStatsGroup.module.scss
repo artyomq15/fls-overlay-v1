@@ -1,5 +1,5 @@
 :root {
-  --offset: 120px;
+  --offset: 320px;
 }
 
 .container {
@@ -11,6 +11,10 @@
   justify-content: flex-start;
 
   transform: translateX(var(--offset));
+
+  gap: 26px;
+
+  perspective: 1080px;
 
   &Reversed {
     flex-direction: row-reverse;
@@ -27,6 +31,40 @@
     perspective: 1080px;
 
     &Reversed {
+    }
+  }
+
+  .score {
+    height: 190px;
+    width: 190px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--widget-background);
+    border-radius: 8px;
+
+    font-size: 126px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+
+    color: rgb(167, 167, 167);
+
+    border: 2px solid rgb(80, 80, 80);
+
+    transform: rotate3d(2, 20, -1, 15deg);
+    box-shadow: -10px 5px 10px 0px var(--widget-background-transparent);
+
+    &Reversed {
+      transform: rotate3d(2, -20, 1, 15deg);
+      box-shadow: 10px 5px 10px 0px var(--widget-background-transparent);
+    }
+
+    &Win {
+      color: rgb(50, 211, 90);
     }
   }
 }
