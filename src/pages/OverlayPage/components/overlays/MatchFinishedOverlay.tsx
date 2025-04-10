@@ -45,7 +45,7 @@ const buildPartyBorders = (parties: FaceitTeamParty[]) => {
 export function MatchFinishedOverlay({
   userId,
   match,
-  matchStats,
+  // matchStats,
   playersSummary,
 }: {
   userId: string;
