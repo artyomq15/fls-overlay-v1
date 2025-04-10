@@ -21,7 +21,9 @@ export function TeamMemberCard({
   position: "left" | "right";
   index: number;
 }) {
-  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(member.avatar);
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(
+    member.avatar || "/avatar_fallback.jpg"
+  );
 
   const handleAvatarError = () => {
     setAvatarUrl("/avatar_fallback.jpg");

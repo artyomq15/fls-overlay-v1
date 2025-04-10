@@ -1,6 +1,6 @@
 import { RefObject, useEffect } from "react";
 import { OverlayBaseRef } from "../OvelayBase";
-import { useMatch } from "@/features/faceit";
+import { useMatch, usePlayersSummary } from "@/features/faceit";
 import { MatchFinishedOverlay } from "../overlays";
 import { useMatchStats } from "@/features/faceit/useMatchStats";
 
@@ -15,6 +15,12 @@ export function MatchFinishedOverlayPresenter({
 }) {
   const matchQuery = useMatch(matchId);
   const matchStatsQuery = useMatchStats(matchId);
+
+  const playersIds = [
+    ...(matchQuery.data?.teams.faction1.roster.map((m) => m.id) || []),
+    ...(matchQuery.data?.teams.faction2.roster.map((m) => m.id) || []),
+  ];
+  const playersSummaryQuery = usePlayersSummary(playersIds);
 
   useEffect(() => {
     console.log("MatchFinishedOverlayPresenter CREATE");
@@ -33,12 +39,15 @@ export function MatchFinishedOverlayPresenter({
       matchQuery.data &&
       !matchQuery.isFetching &&
       matchStatsQuery.data &&
-      !matchStatsQuery.isFetching
+      !matchStatsQuery.isFetching &&
+      !playersSummaryQuery.isFetching
     ) {
       overlayBaseRef.current?.show(
         <MatchFinishedOverlay
+          userId={userId}
           match={matchQuery.data}
           matchStats={matchStatsQuery.data}
+          playersSummary={playersSummaryQuery.data || {}}
         />
       );
 
@@ -57,10 +66,13 @@ export function MatchFinishedOverlayPresenter({
     };
   }, [
     overlayBaseRef,
+    userId,
     matchQuery.data,
     matchQuery.isFetching,
     matchStatsQuery.data,
     matchStatsQuery.isFetching,
+    playersSummaryQuery.data,
+    playersSummaryQuery.isFetching,
   ]);
 
   return null;

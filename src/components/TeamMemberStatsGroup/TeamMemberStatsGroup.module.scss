@@ -1,0 +1,32 @@
+:root {
+  --offset: 120px;
+}
+
+.container {
+  z-index: 2;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  transform: translateX(var(--offset));
+
+  &Reversed {
+    flex-direction: row-reverse;
+
+    transform: translateX(calc(var(--offset) * -1));
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    perspective: 1080px;
+
+    &Reversed {
+    }
+  }
+}

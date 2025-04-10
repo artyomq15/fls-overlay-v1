@@ -21,6 +21,7 @@ export class FaceitDataService {
 
   public async getLastEvent(id: string) {
     const apiCall = await faceitInstance.get<FaceitEvent>(
+      // `http://localhost:4000/api/users/${id}/events/last`
       `/users/${id}/events/last`
     );
 
