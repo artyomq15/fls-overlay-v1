@@ -33,7 +33,7 @@ export function MapPicked({
   return (
     <div className={styles.container}>
       <motion.div
-        className={clsx(styles.card, styles.mapName)}
+        className={clsx(styles.mapName)}
         variants={mapAnimationStates}
         initial="hidden"
         animate="visible"

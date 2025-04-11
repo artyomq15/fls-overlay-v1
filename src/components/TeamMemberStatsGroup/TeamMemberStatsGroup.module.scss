@@ -1,5 +1,5 @@
 :root {
-  --offset: 320px;
+  --offset--stats: 320px;
 }
 
 .container {
@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: flex-start;
 
-  transform: translateX(var(--offset));
+  transform: translateX(var(--offset--stats));
 
   gap: 26px;
 
@@ -19,7 +19,7 @@
   &Reversed {
     flex-direction: row-reverse;
 
-    transform: translateX(calc(var(--offset) * -1));
+    transform: translateX(calc(var(--offset--stats) * -1));
   }
 
   .content {
