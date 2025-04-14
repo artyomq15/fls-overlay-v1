@@ -31,7 +31,12 @@ export class FaceitDataService {
   public async getMatch(id: string) {
     const apiCall = await faceitInstance.get<FaceitMatch>(`/matches/${id}`);
 
-    if (apiCall.data?.teams?.faction1 && apiCall.data?.teams?.faction2) {
+    if (
+      apiCall.data?.teams?.faction1 &&
+      apiCall.data?.teams?.faction2 &&
+      apiCall.data?.voting?.location &&
+      apiCall.data?.voting?.map
+    ) {
       return apiCall.data;
     }
 

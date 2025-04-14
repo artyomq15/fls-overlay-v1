@@ -25,6 +25,7 @@ export type FaceitProfile = {
 };
 
 export type FaceitEventType =
+  | "match_object_created"
   | "match_status_ready"
   | "match_status_finished"
   | "match_status_configuring";
