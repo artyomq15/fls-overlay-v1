@@ -7,6 +7,7 @@ import {
   MatchReadyOverlayPresenter,
 } from "./presenters";
 import { FaceitEvent } from "@/types";
+import { MatchConfiguringOverlayPresenter } from "./presenters/MatchConfiguringOverlayPresenter";
 
 const EVENT_POLL_INTERVAL = 10000;
 
@@ -64,6 +65,14 @@ export function EventsContainer({
             //   matchId={data.payload.id}
             //   overlayBaseRef={overlayBaseRef}
             // />
+          );
+        case "match_status_configuring":
+          return (
+            <MatchConfiguringOverlayPresenter
+              userId={userId}
+              matchId={data.payload.id}
+              overlayBaseRef={overlayBaseRef}
+            />
           );
         default:
           return null;

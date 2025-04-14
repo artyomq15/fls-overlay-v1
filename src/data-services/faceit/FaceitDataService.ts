@@ -31,12 +31,24 @@ export class FaceitDataService {
   public async getMatch(id: string) {
     const apiCall = await faceitInstance.get<FaceitMatch>(`/matches/${id}`);
 
-    return apiCall.data;
+    if (apiCall.data?.teams?.faction1 && apiCall.data?.teams?.faction2) {
+      return apiCall.data;
+    }
+
+    throw new Error("no teams in match");
   }
 
   public async getMatchStats(id: string) {
     const apiCall = await faceitInstance.get<FaceitMatchStats>(
       `/matches/${id}/stats`
+    );
+
+    return apiCall.data;
+  }
+
+  public async getMatchDemocracy(id: string) {
+    const apiCall = await faceitInstance.get<FaceitMatchStats>(
+      `/matches/${id}/democracy`
     );
 
     return apiCall.data;

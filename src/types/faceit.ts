@@ -24,7 +24,10 @@ export type FaceitProfile = {
   // other props
 };
 
-export type FaceitEventType = "match_status_ready" | "match_status_finished";
+export type FaceitEventType =
+  | "match_status_ready"
+  | "match_status_finished"
+  | "match_status_configuring";
 
 export type FaceitEvent = {
   event: FaceitEventType;
