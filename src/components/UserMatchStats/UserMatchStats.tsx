@@ -10,6 +10,7 @@ import { SkillLevel } from "../SkillLevel";
 import clsx from "clsx";
 import { EloIcon } from "@/assets/icons";
 import { motion, Transition, Variants } from "motion/react";
+import SlotCounter from "react-slot-counter";
 
 const elementAnimationStates: Variants = {
   hidden: { y: 50, opacity: 0 },
@@ -131,7 +132,16 @@ export function UserMatchStats({
       >
         <div className={styles.main}>
           <EloIcon className={styles.icon} />
-          <div className={styles.current}>{profile.games.cs2.faceit_elo}</div>
+          <SlotCounter
+            startValue={0}
+            startValueOnce={true}
+            value={profile.games.cs2.faceit_elo}
+            sequentialAnimationMode
+            useMonospaceWidth
+            containerClassName={styles.current}
+            delay={0.5}
+            duration={2}
+          />
         </div>
         <div
           className={clsx(
