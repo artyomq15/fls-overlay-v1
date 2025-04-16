@@ -1,9 +1,9 @@
-import { FaceitMatch, FaceitPlayerSummary, FaceitTeamParty } from "@/types";
-import { useEffect } from "react";
+import { FaceitMatch, FaceitPlayerSummary } from "@/types";
 import { motion, Transition, Variants } from "motion/react";
 
 import styles from "./MatchReadyOverlay.module.scss";
 import { MapPicked, TeamMemberGroup } from "@/components";
+import { getPartyBorders } from "@/utils";
 
 const containerAnimationStates: Variants = {
   hidden: { y: 300, opacity: 0 },
@@ -15,28 +15,6 @@ const containerAnimationTransition: Transition = {
   ease: "easeInOut",
 };
 
-const buildPartyBorders = (parties: FaceitTeamParty[]) => {
-  const partyBordersPool: string[] = [
-    "#af3dff",
-    "#55ffe1",
-    "#d60f84",
-    "#ffd400",
-  ];
-  const soloBorder = "rgb(80, 80, 80)";
-
-  return parties.reduce<Record<string, string>>((acc, party) => {
-    if (!acc[party.partyId]) {
-      if (party.users.length <= 1) {
-        acc[party.partyId] = soloBorder;
-      } else {
-        acc[party.partyId] = partyBordersPool.splice(0, 1)[0];
-      }
-    }
-
-    return acc;
-  }, {});
-};
-
 export function MatchReadyOverlay({
   userId,
   match,
@@ -46,14 +24,6 @@ export function MatchReadyOverlay({
   match: FaceitMatch;
   playersSummary: Record<string, FaceitPlayerSummary>;
 }) {
-  useEffect(() => {
-    console.log("MatchReadyOverlay CREATE");
-
-    return () => {
-      console.log("MatchReadyOverlay DELETE");
-    };
-  }, []);
-
   const mapPickId = match.voting.map.pick[0];
   const locationPickId = match.voting.location.pick[0];
 
@@ -62,7 +32,7 @@ export function MatchReadyOverlay({
     (e) => e.guid === locationPickId
   );
 
-  const partyBorders = buildPartyBorders(match.parties);
+  const partyBorders = getPartyBorders(match?.parties || []);
 
   return (
     <motion.div

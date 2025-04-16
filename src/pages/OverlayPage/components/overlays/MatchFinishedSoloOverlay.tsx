@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { motion, Transition, Variants } from "motion/react";
 import { FaceitMatch, FaceitMatchStats, FaceitProfile } from "@/types";
 
@@ -24,14 +23,6 @@ export function MatchFinishedSoloOverlay({
   match: FaceitMatch;
   matchStats: FaceitMatchStats;
 }) {
-  useEffect(() => {
-    console.log("MatchFinishedSoloOverlay CREATE");
-
-    return () => {
-      console.log("MatchFinishedSoloOverlay DELETE");
-    };
-  }, []);
-
   return (
     <motion.div
       className={styles.container}

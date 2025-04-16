@@ -20,19 +20,10 @@ export function MatchConfiguringOverlayPresenter({
 
   console.log(matchDemocracyQuery.data);
 
-  const playersIds = [
+  const playersSummaryQuery = usePlayersSummary([
     ...(matchQuery.data?.teams?.faction1?.roster?.map((m) => m.id) || []),
     ...(matchQuery.data?.teams?.faction2?.roster?.map((m) => m.id) || []),
-  ];
-  const playersSummaryQuery = usePlayersSummary(playersIds);
-
-  useEffect(() => {
-    console.log("MatchConfiguringOverlayPresenter CREATE");
-
-    return () => {
-      console.log("MatchConfiguringOverlayPresenter DELETE");
-    };
-  }, []);
+  ]);
 
   useEffect(() => {
     const currentRef = overlayBaseRef.current;

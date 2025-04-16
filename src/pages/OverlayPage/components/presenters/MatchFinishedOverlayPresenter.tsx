@@ -16,21 +16,10 @@ export function MatchFinishedOverlayPresenter({
   const matchQuery = useMatch(matchId);
   const matchStatsQuery = useMatchStats(matchId);
 
-  const playersIds = [
+  const playersSummaryQuery = usePlayersSummary([
     ...(matchQuery.data?.teams?.faction1?.roster?.map((m) => m.id) || []),
     ...(matchQuery.data?.teams?.faction2?.roster?.map((m) => m.id) || []),
-  ];
-  const playersSummaryQuery = usePlayersSummary(playersIds);
-
-  useEffect(() => {
-    console.log("MatchFinishedOverlayPresenter CREATE");
-
-    return () => {
-      console.log("MatchFinishedOverlayPresenter DELETE");
-    };
-  }, []);
-
-  console.log(userId);
+  ]);
 
   useEffect(() => {
     const currentRef = overlayBaseRef.current;

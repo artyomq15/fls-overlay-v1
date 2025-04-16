@@ -20,14 +20,6 @@ export function MatchFinishedSoloOverlayPresenter({
   const matchStatsQuery = useMatchStats(matchId);
 
   useEffect(() => {
-    console.log("MatchFinishedSoloOverlayPresenter CREATE");
-
-    return () => {
-      console.log("MatchFinishedSoloOverlayPresenter DELETE");
-    };
-  }, []);
-
-  useEffect(() => {
     const currentRef = overlayBaseRef.current;
 
     let timeout: NodeJS.Timeout;
