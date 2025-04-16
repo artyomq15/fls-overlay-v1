@@ -7,7 +7,7 @@ import {
   MatchReadyOverlayPresenter,
 } from "./presenters";
 import { FaceitEvent } from "@/types";
-import { MatchConfiguringOverlayPresenter } from "./presenters/MatchConfiguringOverlayPresenter";
+// import { MatchConfiguringOverlayPresenter } from "./presenters/MatchConfiguringOverlayPresenter";
 
 const EVENT_POLL_INTERVAL = 10000;
 
