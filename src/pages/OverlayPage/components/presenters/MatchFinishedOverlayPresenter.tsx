@@ -17,8 +17,8 @@ export function MatchFinishedOverlayPresenter({
   const matchStatsQuery = useMatchStats(matchId);
 
   const playersIds = [
-    ...(matchQuery.data?.teams.faction1.roster.map((m) => m.id) || []),
-    ...(matchQuery.data?.teams.faction2.roster.map((m) => m.id) || []),
+    ...(matchQuery.data?.teams?.faction1?.roster?.map((m) => m.id) || []),
+    ...(matchQuery.data?.teams?.faction2?.roster?.map((m) => m.id) || []),
   ];
   const playersSummaryQuery = usePlayersSummary(playersIds);
 
