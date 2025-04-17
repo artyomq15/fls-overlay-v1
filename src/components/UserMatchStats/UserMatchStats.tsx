@@ -11,6 +11,7 @@ import clsx from "clsx";
 import { EloIcon } from "@/assets/icons";
 import { motion, Transition, Variants } from "motion/react";
 import SlotCounter from "react-slot-counter";
+import { useEffect, useState } from "react";
 
 const elementAnimationStates: Variants = {
   hidden: { y: 50, opacity: 0 },
@@ -69,6 +70,18 @@ export function UserMatchStats({
   matchStats: FaceitMatchStats;
 }) {
   const { team, stats } = getUserTeamAndStats(matchStats, profile.id);
+
+  const [newElo, setNewElo] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setNewElo(profile.games.cs2.faceit_elo);
+    }, 3000);
+
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [profile.games.cs2.faceit_elo]);
 
   if (!team || !stats) {
     return null;
@@ -133,13 +146,10 @@ export function UserMatchStats({
         <div className={styles.main}>
           <EloIcon className={styles.icon} />
           <SlotCounter
-            startValue={0}
-            startValueOnce={true}
-            value={profile.games.cs2.faceit_elo}
+            value={newElo || userMatchStartData.elo}
             sequentialAnimationMode
             useMonospaceWidth
             containerClassName={styles.current}
-            delay={0.5}
             duration={2}
           />
         </div>
