@@ -5,7 +5,7 @@ import { EventsContainer } from "./components";
 const routeApi = getRouteApi("/overlay");
 
 export function OverlayPage() {
-  const { nickname } = routeApi.useSearch();
+  const { nickname, token } = routeApi.useSearch();
 
   const profileQuery = useProfile(nickname);
 
@@ -13,5 +13,11 @@ export function OverlayPage() {
     return null;
   }
 
-  return <EventsContainer nickname={nickname} userId={profileQuery.data.id} />;
+  return (
+    <EventsContainer
+      nickname={nickname}
+      userId={profileQuery.data.id}
+      token={token}
+    />
+  );
 }

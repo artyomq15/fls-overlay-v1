@@ -153,15 +153,21 @@ export function UserMatchStats({
             duration={2}
           />
         </div>
-        <div
-          className={clsx(
-            styles.diff,
-            diff > 0 ? styles.diffPlus : diff < 0 ? styles.diffMinus : undefined
-          )}
-        >
-          {diff > 0 ? "+" : ""}
-          {diff}
-        </div>
+        {diff !== 0 && (
+          <div
+            className={clsx(
+              styles.diff,
+              diff > 0
+                ? styles.diffPlus
+                : diff < 0
+                  ? styles.diffMinus
+                  : undefined
+            )}
+          >
+            {diff > 0 ? "+" : ""}
+            {diff}
+          </div>
+        )}
       </motion.div>
 
       <motion.div

@@ -1,3 +1,4 @@
+import { COLOR } from "@/constants";
 import { FaceitTeamParty } from "@/types";
 
 export const getPartyBorders = (parties: FaceitTeamParty[]) => {
@@ -7,7 +8,7 @@ export const getPartyBorders = (parties: FaceitTeamParty[]) => {
     "#d60f84",
     "#ffd400",
   ];
-  const soloBorder = "rgb(80, 80, 80)";
+  const soloBorder = COLOR.CARD_BORDER;
 
   return parties.reduce<Record<string, string>>((acc, party) => {
     if (!acc[party.partyId]) {

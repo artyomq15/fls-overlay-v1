@@ -9,12 +9,13 @@ import { motion } from "motion/react";
 import clsx from "clsx";
 import { SkillLevel } from "../SkillLevel";
 import { EloIcon } from "@/assets/icons";
+import { COLOR } from "@/constants";
 
 export function TeamMemberStatsCard({
   member,
   playerSummary,
   playerStats,
-  partyColor,
+  partyColor = COLOR.CARD_BORDER,
   active,
   position,
   index,
@@ -23,7 +24,7 @@ export function TeamMemberStatsCard({
   member: FaceitTeamMember;
   playerSummary?: FaceitPlayerSummary;
   playerStats?: FaceitPlayerStats;
-  partyColor: string;
+  partyColor?: string;
   active: boolean;
   position: "left" | "right";
   index: number;
@@ -57,17 +58,17 @@ export function TeamMemberStatsCard({
           border: `3px solid transparent`,
           borderLeftWidth: reversed
             ? undefined
-            : partyColor === "rgb(80, 80, 80)"
+            : partyColor === COLOR.CARD_BORDER
               ? undefined
               : "5px",
           borderRightWidth: reversed
-            ? partyColor === "rgb(80, 80, 80)"
+            ? partyColor === COLOR.CARD_BORDER
               ? undefined
               : "5px"
             : undefined,
           background: `
           linear-gradient(var(--widget-background), var(--widget-background) 0) padding-box,
-          linear-gradient(to ${reversed ? "left" : "right"}, ${partyColor}, 30%, rgb(80, 80, 80)) border-box`,
+          linear-gradient(to ${reversed ? "left" : "right"}, ${partyColor}, 30%, ${COLOR.CARD_BORDER}) border-box`,
         }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

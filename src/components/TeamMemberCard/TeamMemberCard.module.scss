@@ -14,7 +14,7 @@
   background-color: var(--widget-background);
 
   border-radius: 8px;
-  border: 3px solid rgb(80, 80, 80);
+  border: 3px solid var(--card-border-color);
 
   transform: rotate3d(5, 20, -1, 15deg);
   box-shadow: -10px 5px 10px 0px var(--widget-background-transparent);

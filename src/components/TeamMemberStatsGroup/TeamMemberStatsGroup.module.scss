@@ -29,9 +29,6 @@
     gap: 8px;
 
     perspective: 1080px;
-
-    &Reversed {
-    }
   }
 
   .score {
@@ -53,7 +50,7 @@
 
     color: rgb(167, 167, 167);
 
-    border: 2px solid rgb(80, 80, 80);
+    border: 2px solid var(--card-border-color);
 
     transform: rotate3d(2, 20, -1, 15deg);
     box-shadow: -10px 5px 10px 0px var(--widget-background-transparent);

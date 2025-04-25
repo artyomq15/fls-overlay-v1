@@ -5,6 +5,8 @@
   --widget-background: #121212;
   --widget-background-transparent: #121212e6;
 
+  --card-border-color: rgb(80, 80, 80);
+
   font-family: Play, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.4;
   font-weight: 400;

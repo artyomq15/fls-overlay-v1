@@ -1,69 +1,27 @@
 import { RefObject, useEffect } from "react";
+
+import { MatchConfiguringOverlay } from "../overlays";
 import { OverlayBaseRef } from "../OvelayBase";
-import {
-  useMatch,
-  useMatchDemocracy,
-  usePlayersSummary,
-} from "@/features/faceit";
 
 export function MatchConfiguringOverlayPresenter({
-  userId,
-  matchId,
   overlayBaseRef,
 }: {
-  userId: string;
-  matchId: string;
   overlayBaseRef: RefObject<OverlayBaseRef | null>;
 }) {
-  const matchQuery = useMatch(matchId);
-  const matchDemocracyQuery = useMatchDemocracy(matchId);
-
-  console.log(matchDemocracyQuery.data);
-
-  const playersSummaryQuery = usePlayersSummary([
-    ...(matchQuery.data?.teams?.faction1?.roster?.map((m) => m.id) || []),
-    ...(matchQuery.data?.teams?.faction2?.roster?.map((m) => m.id) || []),
-  ]);
-
   useEffect(() => {
     const currentRef = overlayBaseRef.current;
 
-    let timeout: NodeJS.Timeout;
+    currentRef?.show(<MatchConfiguringOverlay />, false);
 
-    if (
-      matchQuery.data &&
-      !matchQuery.isFetching &&
-      !playersSummaryQuery.isFetching
-    ) {
-      // currentRef?.show(
-      //   <MatchReadyOverlay
-      //     userId={userId}
-      //     match={matchQuery.data}
-      //     playersSummary={playersSummaryQuery.data || {}}
-      //   />
-      // );
-
-      timeout = setTimeout(() => {
-        currentRef?.hide();
-      }, 15000);
-    } else {
+    const timeout: NodeJS.Timeout = setTimeout(() => {
       currentRef?.hide();
-    }
+    }, 30000);
 
     return () => {
-      if (timeout) {
-        currentRef?.hide();
-        clearTimeout(timeout);
-      }
+      currentRef?.hide();
+      clearTimeout(timeout);
     };
-  }, [
-    overlayBaseRef,
-    userId,
-    matchQuery.data,
-    matchQuery.isFetching,
-    playersSummaryQuery.data,
-    playersSummaryQuery.isFetching,
-  ]);
+  }, [overlayBaseRef]);
 
   return null;
 }

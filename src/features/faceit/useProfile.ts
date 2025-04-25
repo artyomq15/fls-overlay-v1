@@ -6,11 +6,13 @@ function fetchProfile(nickname: string) {
 }
 
 export function useProfile(nickname: string) {
-  return useQuery({
+  const profileQuery = useQuery({
     queryKey: ["faceit/profile", nickname],
     queryFn: () => fetchProfile(nickname),
     enabled: !!nickname,
     gcTime: 0,
     staleTime: 0,
   });
+
+  return profileQuery;
 }

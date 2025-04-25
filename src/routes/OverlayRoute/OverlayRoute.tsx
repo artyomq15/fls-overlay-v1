@@ -9,9 +9,11 @@ export const overlayRoute = createRoute({
     search: Record<string, unknown>
   ): {
     nickname: string;
+    token: string;
   } => {
     return {
       nickname: (search.nickname as string) || "",
+      token: (search.token as string) || "",
     };
   },
 }).lazy(() => import("./OverlayRoute.lazy").then((d) => d.Route));

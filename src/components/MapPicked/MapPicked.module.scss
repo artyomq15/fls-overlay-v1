@@ -20,7 +20,7 @@
     background-color: var(--widget-background);
 
     border-radius: 8px;
-    border: 2px solid rgb(80, 80, 80);
+    border: 2px solid var(--card-border-color);
 
     box-shadow: 2px 5px 10px 0 var(--widget-background-transparent);
   }
@@ -39,7 +39,7 @@
       background-color: var(--widget-background);
 
       border-radius: 8px;
-      border: 2px solid rgb(80, 80, 80);
+      border: 2px solid var(--card-border-color);
 
       overflow: hidden;
 

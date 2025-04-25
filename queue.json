@@ -1,0 +1,20 @@
+{
+  "players": [
+    {
+      "partyId": "5949aa79-179b-433a-b430-151dce3aaa18",
+      "queueId": "6614fd3bf5b25b4b1d1d31d0",
+      "game": "cs2",
+      "region": "EU",
+      "entityId": "f4148ddd-bce8-41b8-9131-ee83afcdd6dd",
+      "entityType": "matchmaking",
+      "players": 1,
+      "userIds": ["e4b6ed81-f266-4ca4-a831-323f9ae90b5d"],
+      "insertedAt": "2025-04-17T18:36:42.707Z",
+      "gsuper": false
+    }
+  ],
+  "lastPlayed": {
+    "queueId": null,
+    "cooldown": null
+  }
+}

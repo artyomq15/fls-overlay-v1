@@ -28,7 +28,9 @@ export type FaceitEventType =
   | "match_object_created"
   | "match_status_ready"
   | "match_status_finished"
-  | "match_status_configuring";
+  | "match_status_configuring"
+  | "match_status_cancelled"
+  | "match_status_aborted";
 
 export type FaceitEvent = {
   event: FaceitEventType;
@@ -64,6 +66,7 @@ export type FaceitTeamMember = {
 
 export type FaceitMatch = {
   id: string;
+  calculateElo: boolean;
   voting: {
     location: FaceitVoting;
     map: FaceitVoting;
@@ -114,4 +117,23 @@ export type FaceitMatchStats = {
   matchId: string;
   i2: string; // winner team id
   teams: Array<FaceitTeamStats>;
+};
+
+export type FaceitQueue = {
+  players: Array<{
+    partyId: string;
+    queueId: string;
+    game: "cs2";
+    region: string;
+    entityId: string;
+    entityType: string;
+    players: number;
+    userIds: string[];
+    insertedAt: string;
+    gsuper: boolean;
+  }>;
+  lastPlayed: {
+    queueId: null;
+    cooldown: null;
+  };
 };
