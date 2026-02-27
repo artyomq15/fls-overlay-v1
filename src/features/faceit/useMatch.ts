@@ -2,15 +2,15 @@ import { faceitDataService } from "@/data-services";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-function fetchMatch(id: string) {
-  return faceitDataService.getMatch(id);
+function fetchMatch(token: string, id: string) {
+  return faceitDataService.getMatch(token, id);
 }
 
-export function useMatch(id: string) {
+export function useMatch(token: string, id: string) {
   const query = useQuery({
-    queryKey: ["faceit/matches", id],
-    queryFn: () => fetchMatch(id),
-    enabled: !!id,
+    queryKey: ["faceit/matches", token, id],
+    queryFn: () => fetchMatch(token, id),
+    enabled: !!token && !!id,
     gcTime: 0,
     staleTime: 0,
     retry: 3,

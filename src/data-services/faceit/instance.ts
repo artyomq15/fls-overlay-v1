@@ -16,6 +16,7 @@ function errorInterceptor(error: AxiosError) {
 
 export const faceitInstance = axios.create({
   baseURL: "https://fls-backend.onrender.com/api",
+  // baseURL: "http://localhost:4000/api",
 });
 
 faceitInstance.interceptors.response.use(

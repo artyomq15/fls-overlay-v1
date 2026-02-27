@@ -1,15 +1,15 @@
 import { faceitDataService } from "@/data-services";
 import { useQuery } from "@tanstack/react-query";
 
-function fetchProfile(nickname: string) {
-  return faceitDataService.getProfile(nickname);
+function fetchProfile(token: string, nickname: string) {
+  return faceitDataService.getProfile(token, nickname);
 }
 
-export function useProfile(nickname: string) {
+export function useProfile(token: string, nickname: string) {
   const profileQuery = useQuery({
-    queryKey: ["faceit/profile", nickname],
-    queryFn: () => fetchProfile(nickname),
-    enabled: !!nickname,
+    queryKey: ["faceit/profile", token, nickname],
+    queryFn: () => fetchProfile(token, nickname),
+    enabled: !!token && !!nickname,
     gcTime: 0,
     staleTime: 0,
   });

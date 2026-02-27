@@ -7,7 +7,7 @@ const routeApi = getRouteApi("/overlay");
 export function OverlayPage() {
   const { nickname, token } = routeApi.useSearch();
 
-  const profileQuery = useProfile(nickname);
+  const profileQuery = useProfile(token, nickname);
 
   if (!profileQuery.data) {
     return null;

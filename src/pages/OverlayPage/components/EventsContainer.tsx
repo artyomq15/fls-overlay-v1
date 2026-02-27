@@ -50,6 +50,7 @@ export function EventsContainer({
         case "match_status_ready":
           return (
             <MatchReadyOverlayPresenter
+              token={token}
               userId={userId}
               matchId={data.payload.id}
               overlayBaseRef={overlayBaseRef}
@@ -58,6 +59,7 @@ export function EventsContainer({
         case "match_status_finished":
           return (
             <MatchFinishedSoloOverlayPresenter
+              token={token}
               nickname={nickname}
               userId={userId}
               matchId={data.payload.id}

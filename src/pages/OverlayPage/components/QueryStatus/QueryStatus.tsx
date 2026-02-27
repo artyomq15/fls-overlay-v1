@@ -30,7 +30,7 @@ export function QueryStatus({
     lastEventQuery.data?.event === "match_status_ready" ||
     lastEventQuery.data?.event === "match_status_configuring";
 
-  const userQueueQuery = useUserQueue(userId, token, !queueDisabled);
+  const userQueueQuery = useUserQueue(token, userId, !queueDisabled);
 
   const dateFrom = userQueueQuery.data?.players?.[0]?.insertedAt;
 

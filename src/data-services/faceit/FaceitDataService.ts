@@ -10,13 +10,31 @@ import {
 import { faceitInstance } from "./instance";
 
 export class FaceitDataService {
-  public async getProfile(nickname: string) {
-    const apiCall = await faceitInstance.get<FaceitProfile>(
-      // `http://localhost:4000/api/users/search`,
-      `/users/search`,
+  public async getLastEvent(id: string) {
+    const apiCall = await faceitInstance.get<FaceitEvent>(
+      `/users/${id}/events/last`
+    );
+
+    return apiCall.data;
+  }
+
+  public async getProfile(token: string, nickname: string) {
+    const apiCall = await faceitInstance.get<FaceitProfile>(`/users/search`, {
+      params: {
+        nickname,
+        token,
+      },
+    });
+
+    return apiCall.data;
+  }
+
+  public async getUserQueue(token: string, id: string) {
+    const apiCall = await faceitInstance.get<FaceitQueue>(
+      `/users/${id}/queue`,
       {
         params: {
-          nickname,
+          token,
         },
       }
     );
@@ -24,26 +42,12 @@ export class FaceitDataService {
     return apiCall.data;
   }
 
-  public async getLastEvent(id: string) {
-    const apiCall = await faceitInstance.get<FaceitEvent>(
-      // `http://localhost:4000/api/users/${id}/events/last`
-      `/users/${id}/events/last`
-    );
-
-    return apiCall.data;
-  }
-
-  public async getUserQueue(id: string, token: string) {
-    const apiCall = await faceitInstance.get<FaceitQueue>(
-      // `http://localhost:4000/api/users/${id}/queue?token=${token}`
-      `/users/${id}/queue?token=${token}`
-    );
-
-    return apiCall.data;
-  }
-
-  public async getMatch(id: string) {
-    const apiCall = await faceitInstance.get<FaceitMatch>(`/matches/${id}`);
+  public async getMatch(token: string, id: string) {
+    const apiCall = await faceitInstance.get<FaceitMatch>(`/matches/${id}`, {
+      params: {
+        token,
+      },
+    });
 
     if (
       apiCall.data?.teams?.faction1 &&
@@ -57,29 +61,46 @@ export class FaceitDataService {
     throw new Error("no teams in match");
   }
 
-  public async getMatchStats(id: string) {
+  public async getMatchStats(token: string, id: string) {
     const apiCall = await faceitInstance.get<FaceitMatchStats>(
-      `/matches/${id}/stats`
+      `/matches/${id}/stats`,
+      {
+        params: {
+          token,
+        },
+      }
     );
 
     return apiCall.data;
   }
 
-  public async getMatchDemocracy(id: string) {
+  public async getMatchDemocracy(token: string, id: string) {
     const apiCall = await faceitInstance.get<FaceitMatchStats>(
-      // `http://localhost:4000/api/matches/${id}/democracy`
-      `/matches/${id}/democracy`
+      `/matches/${id}/democracy`,
+      {
+        params: {
+          token,
+        },
+      }
     );
 
     return apiCall.data;
   }
 
-  public async getPlayersSummary(ids: Array<string>) {
+  public async getPlayersSummary(token: string, ids: Array<string>) {
     const apiCall = await faceitInstance.post<
       Record<string, FaceitPlayerSummary>
-    >(`/users/summary`, {
-      ids,
-    });
+    >(
+      `/users/summary`,
+      {
+        ids,
+      },
+      {
+        params: {
+          token,
+        },
+      }
+    );
 
     return apiCall.data;
   }

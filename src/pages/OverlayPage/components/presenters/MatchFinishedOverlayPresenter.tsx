@@ -5,18 +5,20 @@ import { MatchFinishedOverlay } from "../overlays";
 import { useMatchStats } from "@/features/faceit/useMatchStats";
 
 export function MatchFinishedOverlayPresenter({
+  token,
   userId,
   matchId,
   overlayBaseRef,
 }: {
+  token: string;
   userId: string;
   matchId: string;
   overlayBaseRef: RefObject<OverlayBaseRef | null>;
 }) {
-  const matchQuery = useMatch(matchId);
-  const matchStatsQuery = useMatchStats(matchId);
+  const matchQuery = useMatch(token, matchId);
+  const matchStatsQuery = useMatchStats(token, matchId);
 
-  const playersSummaryQuery = usePlayersSummary([
+  const playersSummaryQuery = usePlayersSummary(token, [
     ...(matchQuery.data?.teams?.faction1?.roster?.map((m) => m.id) || []),
     ...(matchQuery.data?.teams?.faction2?.roster?.map((m) => m.id) || []),
   ]);

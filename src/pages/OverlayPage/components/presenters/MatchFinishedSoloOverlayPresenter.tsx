@@ -8,11 +8,13 @@ import { MatchFinishedSoloOverlay } from "../overlays";
 import { OverlayBaseRef } from "../OvelayBase";
 
 export function MatchFinishedSoloOverlayPresenter({
+  token,
   nickname,
   userId,
   matchId,
   overlayBaseRef,
 }: {
+  token: string;
   nickname: string;
   userId: string;
   matchId: string;
@@ -20,9 +22,9 @@ export function MatchFinishedSoloOverlayPresenter({
 }) {
   const queryClient = useQueryClient();
 
-  const profileQuery = useProfile(nickname);
-  const matchQuery = useMatch(matchId);
-  const matchStatsQuery = useMatchStats(matchId);
+  const profileQuery = useProfile(token, nickname);
+  const matchQuery = useMatch(token, matchId);
+  const matchStatsQuery = useMatchStats(token, matchId);
 
   useEffect(() => {
     const currentRef = overlayBaseRef.current;

@@ -2,19 +2,19 @@ import { faceitDataService } from "@/data-services";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-function fetchUserQueue(id: string, token: string) {
-  return faceitDataService.getUserQueue(id, token);
+function fetchUserQueue(token: string, id: string) {
+  return faceitDataService.getUserQueue(token, id);
 }
 
 export function useUserQueue(
-  id: string,
   token: string,
+  id: string,
   enabled: boolean = true
 ) {
   const query = useQuery({
-    queryKey: ["faceit/user/queue", id, token],
-    queryFn: () => fetchUserQueue(id, token),
-    enabled: enabled && !!id && !!token,
+    queryKey: ["faceit/user/queue", token, id],
+    queryFn: () => fetchUserQueue(token, id),
+    enabled: enabled && !!token && !!id,
     gcTime: 0,
     staleTime: 0,
     retry: 0,
@@ -25,7 +25,7 @@ export function useUserQueue(
   useEffect(() => {
     let timeout: NodeJS.Timeout;
 
-    if (enabled && !!id && !!token) {
+    if (enabled && !!token && !!id) {
       timeout = setInterval(() => {
         refetch();
       }, 3000);
@@ -34,7 +34,7 @@ export function useUserQueue(
     return () => {
       clearInterval(timeout);
     };
-  }, [enabled, id, token, refetch]);
+  }, [enabled, token, id, refetch]);
 
   return query;
 }

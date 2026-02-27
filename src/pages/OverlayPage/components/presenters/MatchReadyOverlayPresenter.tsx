@@ -4,17 +4,19 @@ import { useMatch, usePlayersSummary } from "@/features/faceit";
 import { MatchReadyOverlay } from "../overlays";
 
 export function MatchReadyOverlayPresenter({
+  token,
   userId,
   matchId,
   overlayBaseRef,
 }: {
+  token: string;
   userId: string;
   matchId: string;
   overlayBaseRef: RefObject<OverlayBaseRef | null>;
 }) {
-  const matchQuery = useMatch(matchId);
+  const matchQuery = useMatch(token, matchId);
 
-  const playersSummaryQuery = usePlayersSummary([
+  const playersSummaryQuery = usePlayersSummary(token, [
     ...(matchQuery.data?.teams?.faction1?.roster?.map((m) => m.id) || []),
     ...(matchQuery.data?.teams?.faction2?.roster?.map((m) => m.id) || []),
   ]);
